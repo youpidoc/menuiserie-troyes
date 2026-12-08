@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menuisier à Troyes | Fenêtres, baies vitrées et portes sur mesure | Devis gratuit</title>
+<meta name="description" content="Menuisier poseur à Troyes : remplacement de fenêtres, baies vitrées coulissantes, portes d'entrée, volets et verrières sur mesure. Prise de cotes à domicile et devis gratuit, à Troyes et jusqu'à 30 km.">
+<link rel="canonical" href="https://menuiserie-troyes10.fr/">
+<meta name="theme-color" content="#2b2b2b">
+
+<!-- Open Graph : aperçu quand le lien est partagé -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Menuiserie Troyes — fenêtres, baies vitrées et portes sur mesure">
+<meta property="og:description" content="Prise de cotes à domicile, fabrication sur mesure et pose par des menuisiers. Devis gratuit à Troyes et 30 km alentour.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1771372578232-7c20a006f7b4?w=1200&q=70&auto=format&fit=crop">
+
+<!-- Précharge la photo du hero et la police principale : premier affichage plus rapide -->
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1771372578232-7c20a006f7b4?w=1920&q=70&auto=format&fit=crop">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/raleway-400.woff2" crossorigin>
+
+<style>
+/* =========================================================
+   0. POLICE — Raleway hébergée en local (pas de Google Fonts :
+      aucun transfert d'adresse IP vers Google, conforme RGPD)
+   ========================================================= */
+@font-face{font-family:"Raleway";src:url("/assets/fonts/raleway-300.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Raleway";src:url("/assets/fonts/raleway-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Raleway";src:url("/assets/fonts/raleway-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Raleway";src:url("/assets/fonts/raleway-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+/* =========================================================
+   1. TOKENS — palette reprise de la maquette « Newel »
+      Anthracite chaud + filets et boutons sable / taupe
+   ========================================================= */
+:root{
+  --bg:        #2b2b2b;   /* fond principal des sections */
+  --bg-deep:   #1f1f20;   /* sections alternées, footer */
+  --bg-card:   #444444;   /* cartes « réalisations » (maquette 2) */
+  --line:      #6f6253;   /* filets fins taupe qui quadrillent la page */
+  --sand:      #b7a285;   /* boutons, accents (taupe clair) */
+  --sand-h:    #c9b597;   /* boutons au survol */
+  --sand-text: #c4af92;   /* sous-titres en couleur sur fond sombre (contraste > 7:1) */
+  --text:      #e9e6e1;   /* texte courant */
+  --muted:     #b3aea6;   /* texte secondaire (contraste > 7:1 sur --bg) */
+  --white:     #ffffff;
+  --ok:        #9fd3a1;
+  --ko:        #f0a59a;
+
+  --font: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  --max: 1180px;
+  --ease: cubic-bezier(.25,1,.5,1);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* L'en-tête est fixe : on décale les ancres pour ne pas masquer les titres */
+section[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:500;color:var(--white);margin:0;line-height:1.15;letter-spacing:.01em}
+p{margin:0 0 1em}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media (min-width:768px){.container{padding:0 32px}}
+.section{padding:clamp(64px,9vw,110px) 0}
+.center{text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Titres de section : sobres et aérés, comme la maquette */
+.h2{font-size:clamp(28px,4vw,40px);font-weight:500}
+.sous-titre{display:block;color:var(--sand-text);font-size:clamp(19px,2.4vw,24px);font-weight:400;line-height:1.3;margin-top:14px}
+.eyebrow{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-text);margin-bottom:14px}
+
+/* =========================================================
+   3. BOUTONS
+   - .btn-sable  : bouton plein taupe (« MORE INFO » de la maquette)
+   - .btn-contour: bouton filaire blanc (« CALL NOW » de la maquette)
+   - .btn-pilule : pilule blanche (« узнать стоимость » de la maquette 2)
+   Hauteur mini 48 px : cible tactile confortable sur mobile
+   ========================================================= */
+/* ---------------------------------------------------------
+   From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/neat-bear-90
+   MIT License, Copyright (c) SalladShooter (SalladShooter)
+   Adapté : classes préfixées .btn (pas de collision), couleurs du site
+   conservées, lueur au survol teintée sable au lieu du bleu d'origine.
+   --------------------------------------------------------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;
+  font-family:var(--font);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  border:0;border-radius:.5em;                       /* angles arrondis Uiverse */
+  outline:.1em solid #353535;                        /* liseré fin Uiverse */
+  box-shadow:0 0 1em 1em rgba(0,0,0,.1);             /* halo diffus Uiverse */
+  background-size:cover;background-blend-mode:overlay;
+  transition:all .3s ease-in-out}                    /* animation Uiverse */
+/* Survol : léger zoom, halo resserré, lueur qui monte du bas, liseré masqué.
+   Le --glow et le --base de chaque variante gardent les couleurs du site. */
+.btn:hover{transform:scale(1.1);box-shadow:0 0 1em .45em rgba(0,0,0,.1);outline:0;
+  background:radial-gradient(circle at bottom,var(--glow) 10%,var(--base) 70%)}
+.btn:active{transform:scale(1.04)}
+.btn:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.btn svg{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.6}
+/* Icône pleine Uiverse (flèche), même décalage optique que l'original */
+.btn svg.btn__icone{width:1em;height:1em;aspect-ratio:1;fill:currentColor;stroke:none;transform:translate(-35%,10%);margin-right:-.2em}
+
+/* Bouton plein sable : CTA « devis » */
+.btn-sable{--base:var(--sand);--glow:rgba(255,246,228,.75);background:var(--sand);color:#1d1d1d;outline-color:#8f7c62}
+/* Bouton sombre à liseré blanc : téléphone (fond #212121 de la version Uiverse) */
+.btn-contour{--base:#212121;--glow:rgba(183,162,133,.55);background:#212121;color:var(--white);outline-color:rgba(255,255,255,.75)}
+/* Bouton blanc des cartes projets */
+.btn-pilule{--base:#ffffff;--glow:rgba(183,162,133,.55);background:var(--white);color:#151515;outline-color:#d9d2c6;
+  text-transform:none;letter-spacing:.02em;font-size:14px;font-weight:600;padding:10px 26px;min-height:44px}
+/* Boutons pleine largeur (formulaire, menu, barre mobile) : zoom réduit
+   pour ne pas déborder de leur conteneur */
+.form .btn:hover,.menu-mobile .btn:hover,.barre-mobile .btn:hover{transform:scale(1.03)}
+
+/* =========================================================
+   4. EN-TÊTE — transparent sur le hero, opaque au défilement
+   ========================================================= */
+.entete{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.entete.is-solide,.entete.is-open{background:rgba(31,31,32,.97);box-shadow:0 1px 0 var(--line)}
+.entete__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+/* Logo texte sur trois lignes, comme « Newel / Residential / Remodeling » */
+.logo{display:block;text-decoration:none;color:var(--white);font-size:13px;line-height:1.2;font-weight:500;letter-spacing:.02em}
+.logo small{display:block;font-size:11px;font-weight:400;color:var(--sand-text);letter-spacing:.06em;margin-top:2px}
+.nav{display:none;align-items:center;gap:30px}
+.nav a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.88);padding:8px 0}
+.nav a:hover{color:var(--sand-text)}
+.entete__tel{display:none}
+.entete__actions{display:flex;align-items:center;gap:6px}
+/* Bouton téléphone rond, visible sur mobile à côté du burger */
+.ico-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.6);background:transparent;color:var(--white);cursor:pointer;text-decoration:none}
+.ico-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+.burger{font-size:20px}
+@media (min-width:960px){
+  .nav{display:flex}
+  .entete__tel{display:inline-flex;min-height:40px;padding:8px 20px;font-size:12px}
+  .entete__actions{display:none}
+}
+/* Panneau de menu mobile */
+.menu-mobile{display:none;border-top:1px solid var(--line);padding:10px 20px 22px}
+.entete.is-open .menu-mobile{display:block}
+.menu-mobile a{display:block;padding:14px 0;border-bottom:1px solid rgba(111,98,83,.45);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.menu-mobile .btn{width:100%;margin-top:18px}
+@media (min-width:960px){.menu-mobile{display:none!important}}
+
+/* =========================================================
+   5. HERO — grande photo, voile sombre, titre centré
+   ========================================================= */
+.hero{position:relative;min-height:92svh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white);overflow:hidden}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,20,20,.62) 0%,rgba(20,20,20,.42) 45%,rgba(20,20,20,.78) 100%)}
+.hero__in{position:relative;z-index:2;padding:120px 20px 80px;max-width:880px}
+.hero h1{font-size:clamp(34px,6.4vw,62px);font-weight:500;letter-spacing:.005em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero__sous{font-size:clamp(18px,2.6vw,24px);font-weight:400;margin:18px auto 0;max-width:640px;color:#f1ede7}
+.hero__cta{display:flex;flex-direction:column;gap:12px;justify-content:center;margin-top:36px}
+@media (min-width:560px){.hero__cta{flex-direction:row;gap:26px}}  /* place pour le zoom au survol */
+.hero__preuves{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:14px;color:#e7e1d8}
+.hero__preuves li{display:flex;align-items:center;gap:8px}
+.hero__preuves svg{width:16px;height:16px;stroke:var(--sand-text);fill:none;stroke-width:2}
+
+/* =========================================================
+   6. GRILLE QUADRILLÉE — le cœur de la maquette :
+      blocs juxtaposés, séparés par des filets taupe de 1 px
+   ========================================================= */
+.quadrillage{border:1px solid var(--line)}
+.bloc-duo{display:grid;grid-template-columns:1fr}
+.bloc-duo + .bloc-duo,.bloc-duo + .atouts,.atouts + .bloc-duo{border-top:1px solid var(--line)}
+@media (min-width:860px){
+  .bloc-duo{grid-template-columns:1fr 1fr}
+  .bloc-duo > * + *{border-left:1px solid var(--line)}
+}
+.bloc-duo__img{position:relative;min-height:300px;background:#333}
+.bloc-duo__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bloc-duo__txt{padding:clamp(40px,6vw,80px) clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.bloc-duo__txt p{color:var(--muted);font-size:15.5px}
+/* Sur mobile, l'image du bloc « À propos » repasse sous le texte */
+@media (max-width:859px){.bloc-duo--inverse .bloc-duo__img{order:2;border-top:1px solid var(--line)}}
+
+/* Liste de services à puces fines */
+.liste{list-style:none;padding:0;margin:26px 0 32px}
+.liste li{position:relative;padding:7px 0 7px 22px;font-size:15.5px;color:var(--text)}
+.liste li::before{content:"";position:absolute;left:2px;top:17px;width:5px;height:5px;border-radius:50%;background:var(--sand)}
+.liste li span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+
+/* Rangée de 4 atouts avec pictos au trait */
+.atouts{display:grid;grid-template-columns:1fr 1fr}
+.atout{padding:34px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.atout:nth-child(2n){border-left:1px solid var(--line)}
+.atout:nth-child(n+3){border-top:1px solid var(--line)}
+@media (min-width:860px){
+  .atouts{grid-template-columns:repeat(4,1fr)}
+  .atout{padding:44px 20px}
+  .atout + .atout{border-left:1px solid var(--line)}
+  .atout:nth-child(n+3){border-top:0}
+}
+.atout svg{width:40px;height:40px;stroke:var(--sand);fill:none;stroke-width:1.2}
+.atout h3{font-size:15px;font-weight:400;line-height:1.35;color:var(--white)}
+.atout p{font-size:13.5px;color:var(--muted);margin:0;max-width:220px}
+
+/* =========================================================
+   7. MATÉRIAUX & ÉTAPES — mêmes cellules quadrillées
+   ========================================================= */
+.section--profonde{background:var(--bg-deep)}
+.entete-section{max-width:720px;margin:0 auto 48px;text-align:center}
+.entete-section p{color:var(--muted);margin-top:16px}
+.cellules{display:grid;grid-template-columns:1fr}
+@media (min-width:640px){.cellules{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.cellules{grid-template-columns:repeat(4,1fr)}}
+.cellule{padding:32px 26px;border:1px solid var(--line);margin:-1px 0 0 -1px} /* marges négatives = filets simples, jamais doublés */
+.cellule__num{display:block;font-size:13px;letter-spacing:.16em;color:var(--sand-text);margin-bottom:14px}
+.cellule h3{font-size:19px;margin-bottom:10px}
+.cellule p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* Bandeau d'appel à l'action pleine largeur */
+.bandeau{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
+.bandeau__in{display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center}
+.bandeau h2{font-size:clamp(24px,3.4vw,34px)}
+.bandeau p{color:var(--muted);margin:10px 0 0}
+.bandeau__cta{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px}
+@media (min-width:560px){.bandeau__cta{flex-direction:row;justify-content:center;width:auto;gap:26px}}
+@media (min-width:960px){.bandeau__in{flex-direction:row;justify-content:space-between;text-align:left}}
+
+/* =========================================================
+   8. PROJETS — style de la maquette 2 :
+      photo + carte grise arrondie qui la chevauche, en alternance
+   ========================================================= */
+.projets{background:#17171a}
+.projet{position:relative;display:grid;margin-bottom:56px}
+.projet:last-child{margin-bottom:0}
+.projet__img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#333}
+.projet__img img{width:100%;height:100%;object-fit:cover}
+.projet__carte{background:var(--bg-card);border-radius:18px;padding:26px 24px 28px;margin:-48px 14px 0;position:relative;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.projet__carte h3{font-size:22px;font-weight:600;margin-bottom:16px}
+.specs{margin:0 0 22px;padding:0}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:15px}
+.specs dt{color:#e4e1dc;font-weight:400}
+.specs dd{margin:0;color:var(--white);text-align:right;font-weight:500}
+.projet__carte .btn-pilule{display:flex;margin:0 auto;width:fit-content}
+@media (min-width:860px){
+  .projet{grid-template-columns:repeat(12,1fr);align-items:center;margin-bottom:84px}
+  .projet__img{grid-column:1 / span 8;grid-row:1;aspect-ratio:16/10}
+  .projet__carte{grid-column:7 / span 6;grid-row:1;margin:0}
+  /* une sur deux : photo à droite, carte à gauche */
+  .projet--alt .projet__img{grid-column:5 / span 8}
+  .projet--alt .projet__carte{grid-column:1 / span 6}
+}
+.projets__note{font-size:13px;color:var(--muted);text-align:center;margin:40px auto 0;max-width:620px}
+
+/* =========================================================
+   9. DEVIS — photo en fond, encart d'infos + formulaire
+   ========================================================= */
+.devis{position:relative;overflow:hidden}
+.devis__fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.devis::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(22,22,23,.86)}
+.devis .container{position:relative;z-index:2}
+.devis__grille{display:grid;gap:40px}
+@media (min-width:980px){.devis__grille{grid-template-columns:5fr 7fr;gap:60px;align-items:start}}
+.devis__infos p{color:var(--muted)}
+.devis__infos .liste{margin:24px 0}
+.coord{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;display:grid;gap:14px}
+.coord span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-text)}
+.coord a,.coord strong{font-size:19px;font-weight:500;color:var(--white);text-decoration:none}
+
+/* Formulaire : carte anthracite avec filet taupe */
+.form{background:rgba(43,43,43,.96);border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
+.form h3{font-size:clamp(22px,3vw,28px)}
+.form__sous{color:var(--muted);font-size:14.5px;margin:10px 0 26px}
+.champs{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:600px){.champs{grid-template-columns:1fr 1fr}.champ--plein{grid-column:1 / -1}}
+/* Libellé toujours visible au-dessus du champ (jamais un simple placeholder) */
+.champ label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d8d2c9;margin-bottom:7px}
+.champ input,.champ select,.champ textarea{width:100%;min-height:50px;padding:12px 14px;background:#1f1f20;border:1px solid #5d5348;color:var(--white);
+  font-family:var(--font);font-size:16px;border-radius:0;appearance:none;-webkit-appearance:none;transition:border-color .2s}
+.champ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4af92' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+.champ textarea{min-height:110px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--sand)}
+.champ input:user-invalid{border-color:var(--ko)}
+.hp{position:absolute!important;left:-9999px!important;opacity:0}  /* pot de miel anti-robots */
+
+.consent{display:flex;gap:12px;align-items:flex-start;margin:22px 0 4px;font-size:13px;line-height:1.55;color:var(--muted)}
+.consent input{flex:0 0 auto;width:20px;height:20px;margin-top:1px;accent-color:var(--sand)}
+.form .btn-sable{width:100%;margin-top:20px;min-height:54px;font-size:14px}
+.form__status{margin:14px 0 0;font-size:14.5px;min-height:1px}
+.form__status.is-ok{color:var(--ok)}
+.form__status.is-ko{color:var(--ko)}
+.form__req{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.rgpd{font-size:11.5px;line-height:1.6;color:#9b958c;margin:18px 0 0}
+.rgpd a{color:#cfc6b9}
+
+/* =========================================================
+   10. FAQ — accordéons natifs <details>
+   ========================================================= */
+.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 4px;font-size:17px;font-weight:500;color:var(--white);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;font-weight:300;color:var(--sand-text);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 4px 22px;margin:0;color:var(--muted);font-size:15.5px}
+
+/* =========================================================
+   11. PIED DE PAGE
+   ========================================================= */
+.pied{background:var(--bg-deep);border-top:1px solid var(--line);padding:64px 0 0;font-size:14.5px;color:var(--muted)}
+.pied__grille{display:grid;gap:36px}
+@media (min-width:860px){.pied__grille{grid-template-columns:2fr 1fr 1fr 1.3fr}}
+.pied h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-text);font-weight:500;margin-bottom:16px}
+.pied ul{list-style:none;padding:0;margin:0}
+.pied li{padding:4px 0}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--white)}
+.pied__zones{border-top:1px solid var(--line);margin-top:44px;padding-top:30px;font-size:13px;line-height:1.75}
+.copyright{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 calc(22px + 76px);font-size:12.5px;text-align:center}
+@media (min-width:960px){.copyright{padding-bottom:22px}}
+
+/* =========================================================
+   12. APPELS À L'ACTION PERMANENTS
+   - Mobile : barre collante en bas (Appeler | Devis gratuit)
+   - Ordinateur : pilule flottante façon « Let's Chat! »
+   ========================================================= */
+.barre-mobile{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;
+  background:#1f1f20;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;
+  transition:transform .3s var(--ease)}
+.barre-mobile .btn{min-height:50px;padding:10px 12px;font-size:12.5px;letter-spacing:.1em}
+.barre-mobile.is-cachee{transform:translateY(110%)}
+@media (min-width:960px){.barre-mobile{display:none}}
+
+.pilule-flottante{display:none}
+@media (min-width:960px){
+  .pilule-flottante{position:fixed;right:28px;bottom:28px;z-index:70;display:inline-flex;align-items:center;gap:10px;
+    background:var(--sand);color:#1d1d1d;text-decoration:none;border-radius:999px;padding:14px 24px;font-size:14px;font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease),opacity .3s}
+  .pilule-flottante svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .pilule-flottante:hover{background:var(--sand-h)}
+  .pilule-flottante.is-cachee{opacity:0;transform:translateY(20px);pointer-events:none}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     NUMÉRO DE SUIVI : tant que le numéro Twilio (mobile 06/07)
+     n'est pas acheté, la page affiche « 06 XX XX XX XX » et
+     appelle +33600000000. Rechercher/remplacer ces deux valeurs
+     dans tout le fichier le jour où le numéro est actif.
+     ========================================================= -->
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header class="entete" id="entete">
+  <div class="container entete__in">
+    <a class="logo" href="#accueil" aria-label="Menuiserie Troyes, retour en haut de page">
+      Menuiserie<br>Troyes
+      <small>Fenêtres &amp; portes sur mesure</small>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#projets">Projets</a>
+      <a href="#faq">Questions</a>
+      <a href="#devis">Contact</a>
+    </nav>
+
+    <a class="btn btn-contour entete__tel" href="tel:+33600000000">Appeler · 06 XX XX XX XX</a>
+
+    <div class="entete__actions">
+      <a class="ico-btn" href="tel:+33600000000" aria-label="Appeler la menuiserie">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      </a>
+      <button class="ico-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </div>
+
+  <div class="menu-mobile" id="menuMobile">
+    <a href="#services">Services</a>
+    <a href="#projets">Projets</a>
+    <a href="#etapes">Comment ça se passe</a>
+    <a href="#faq">Questions fréquentes</a>
+    <a class="btn btn-sable" href="#devis"><svg class="btn__icone" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"/></svg>Demander mon devis gratuit</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="accueil">
+  <img class="hero__img" src="https://images.unsplash.com/photo-1771372578232-7c20a006f7b4?w=1920&q=70&auto=format&fit=crop"
+       alt="Pièce de vie lumineuse avec de grandes menuiseries vitrées à cadre noir" width="1920" height="1536" fetchpriority="high">
+  <div class="hero__in">
+    <h1>Fenêtres et portes sur mesure à Troyes</h1>
+    <p class="hero__sous">Remplacement de fenêtres, baies vitrées et portes d'entrée, mesurés chez vous et posés par un menuisier.</p>
+    <div class="hero__cta">
+      <a class="btn btn-sable" href="#devis"><svg class="btn__icone" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"/></svg>Demander mon devis gratuit</a>
+      <a class="btn btn-contour" href="tel:+33600000000">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        06 XX XX XX XX
+      </a>
+    </div>
+    <ul class="hero__preuves">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Prise de cotes à domicile</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Devis gratuit et détaillé</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Troyes et 30 km alentour</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SERVICES + ATOUTS + À PROPOS (grille quadrillée) ===================== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="quadrillage">
+
+      <!-- Ligne 1 : photo | services -->
+      <div class="bloc-duo">
+        <div class="bloc-duo__img">
+          <img src="https://images.unsplash.com/photo-1779031242515-205111711b23?w=1100&q=70&auto=format&fit=crop"
+               alt="Menuisier travaillant une pièce de bois à l'atelier" width="1100" height="733" loading="lazy">
+        </div>
+        <div class="bloc-duo__txt">
+          <h2 class="h2">Nos services</h2>
+          <ul class="liste">
+            <li>Remplacement complet des fenêtres<span>Toute la maison ou tout un étage, en rénovation ou en dépose totale</span></li>
+            <li>Baies vitrées coulissantes et à galandage</li>
+            <li>Portes d'entrée sur mesure</li>
+            <li>Volets roulants et battants, motorisation</li>
+            <li>Verrières d'intérieur et vérandas</li>
+            <li>Portes de garage et portails</li>
+          </ul>
+          <div><a class="btn btn-sable" href="#devis"><svg class="btn__icone" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"/></svg>Parler de mon projet</a></div>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : quatre atouts avec pictos au trait -->
+      <div class="atouts">
+        <div class="atout">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V12h32v28M8 12l4-4h24l4 4M14 40V18h20v22M24 18v22M14 29h20"/></svg>
+          <h3>Fabrication<br>sur mesure</h3>
+          <p>Chaque menuiserie est fabriquée aux cotes exactes de votre baie.</p>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 34 6l8 8-28 28H6v-8Z"/><path d="m12 28 3 3m2-8 3 3m2-8 3 3m2-8 3 3"/></svg>
+          <h3>Prise de cotes<br>à domicile</h3>
+          <p>Un menuisier se déplace, mesure et vous conseille sur place.</p>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V6h28v36M10 42h28M30 24h3M10 6l14 4v36"/></svg>
+          <h3>Pose soignée<br>et finitions</h3>
+          <p>Calfeutrement, habillages et nettoyage du chantier compris.</p>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10L24 4Z"/><path d="m17 24 5 5 9-10"/></svg>
+          <h3>Un seul interlocuteur</h3>
+          <p>De la première visite à la réception du chantier.</p>
+        </div>
+      </div>
+
+      <!-- Ligne 3 : à propos | photo -->
+      <div class="bloc-duo bloc-duo--inverse">
+        <div class="bloc-duo__txt">
+          <h2 class="h2">Notre métier</h2>
+          <span class="sous-titre">Menuisiers poseurs,<br>pas vendeurs de catalogue</span>
+          <p style="margin-top:22px">Nous remplaçons les fenêtres et les portes des maisons de Troyes et de son agglomération, en neuf comme en rénovation. Le menuisier qui prend les cotes est celui qui pose : pas de commercial entre vous et le chantier.</p>
+          <p>Nous travaillons en priorité sur des projets complets, plusieurs menuiseries, une façade ou une rénovation, en PVC, aluminium, bois ou bois-alu.</p>
+          <div><a class="btn btn-contour" href="tel:+33600000000">Appeler un menuisier</a></div>
+        </div>
+        <div class="bloc-duo__img">
+          <img src="https://images.unsplash.com/photo-1679797850019-3d0d8659a695?w=1100&q=70&auto=format&fit=crop"
+               alt="Menuisier découpant une planche à la scie" width="1100" height="735" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BANDEAU D'APPEL ===================== -->
+<div class="bandeau">
+  <div class="container bandeau__in">
+    <div>
+      <h2>Un projet de fenêtres ou de porte d'entrée&nbsp;?</h2>
+      <p>Décrivez-le en deux minutes, nous vous rappelons pour fixer la visite.</p>
+    </div>
+    <div class="bandeau__cta">
+      <a class="btn btn-sable" href="#devis"><svg class="btn__icone" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"/></svg>Devis gratuit</a>
+      <a class="btn btn-contour" href="tel:+33600000000">06 XX XX XX XX</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MATÉRIAUX ===================== -->
+<section class="section section--profonde" id="materiaux">
+  <div class="container">
+    <div class="entete-section">
+      <span class="eyebrow">Matériaux</span>
+      <h2 class="h2">Le bon matériau pour chaque façade</h2>
+      <p>Nous vous aidons à choisir selon l'exposition, le style de la maison et votre budget.</p>
+    </div>
+    <div class="cellules">
+      <div class="cellule"><span class="cellule__num">PVC</span><h3>Isolation et prix maîtrisé</h3><p>Le meilleur rapport entre isolation et budget, sans entretien.</p></div>
+      <div class="cellule"><span class="cellule__num">ALUMINIUM</span><h3>Finesse et grandes surfaces</h3><p>Des profils fins pour les grandes baies vitrées et un rendu contemporain.</p></div>
+      <div class="cellule"><span class="cellule__num">BOIS</span><h3>Le charme de l'authentique</h3><p>Idéal pour les maisons anciennes et le bâti champenois à pans de bois.</p></div>
+      <div class="cellule"><span class="cellule__num">BOIS-ALU</span><h3>Le meilleur des deux</h3><p>Le bois chaleureux à l'intérieur, l'aluminium sans entretien à l'extérieur.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJETS (maquette 2) ===================== -->
+<!-- Ces fiches décrivent des TYPES de chantiers, pas des chantiers réels.
+     Les remplacer par les vraies réalisations de l'artisan partenaire
+     (photos, commune, nombre de menuiseries) dès qu'il les fournit. -->
+<section class="section projets" id="projets">
+  <div class="container">
+    <div class="entete-section">
+      <span class="eyebrow">Types de projets</span>
+      <h2 class="h2">Ce que nous réalisons le plus souvent</h2>
+    </div>
+
+    <article class="projet">
+      <div class="projet__img">
+        <img src="https://images.unsplash.com/photo-1787889133721-3e861229c040?w=1200&q=70&auto=format&fit=crop"
+             alt="Maison contemporaine à bardage bois et grandes fenêtres" width="1200" height="900" loading="lazy">
+      </div>
+      <div class="projet__carte">
+        <h3>Rénovation complète</h3>
+        <dl class="specs">
+          <div><dt>Menuiseries remplacées</dt><dd>8 à 15</dd></div>
+          <div><dt>Matériaux</dt><dd>PVC, alu ou bois-alu</dd></div>
+          <div><dt>Durée de pose</dt><dd>2 à 4 jours</dd></div>
+          <div><dt>Prise de cotes</dt><dd>à domicile</dd></div>
+        </dl>
+        <a class="btn btn-pilule" href="#devis" data-projet="Rénovation complète des fenêtres">Un projet similaire&nbsp;?</a>
+      </div>
+    </article>
+
+    <article class="projet projet--alt">
+      <div class="projet__img">
+        <img src="https://images.unsplash.com/photo-1774095120121-e2fcb529cc2b?w=1200&q=70&auto=format&fit=crop"
+             alt="Salon ouvert sur le jardin par de grandes baies vitrées" width="1200" height="800" loading="lazy">
+      </div>
+      <div class="projet__carte">
+        <h3>Baie vitrée &amp; véranda</h3>
+        <dl class="specs">
+          <div><dt>Ouverture</dt><dd>coulissant ou galandage</dd></div>
+          <div><dt>Matériau</dt><dd>aluminium</dd></div>
+          <div><dt>Vitrage</dt><dd>isolant, sécurité possible</dd></div>
+          <div><dt>Modification de baie</dt><dd>sur étude</dd></div>
+        </dl>
+        <a class="btn btn-pilule" href="#devis" data-projet="Baie vitrée ou véranda">Un projet similaire&nbsp;?</a>
+      </div>
+    </article>
+
+    <article class="projet">
+      <div class="projet__img">
+        <img src="https://images.unsplash.com/photo-1630579083524-e3ac854edb46?w=1200&q=70&auto=format&fit=crop"
+             alt="Porte d'entrée en bois massif sur façade claire" width="1200" height="900" loading="lazy">
+      </div>
+      <div class="projet__carte">
+        <h3>Porte d'entrée sur mesure</h3>
+        <dl class="specs">
+          <div><dt>Matériaux</dt><dd>bois, alu ou acier</dd></div>
+          <div><dt>Sécurité</dt><dd>serrure multipoints</dd></div>
+          <div><dt>Isolation</dt><dd>panneau isolant</dd></div>
+          <div><dt>Pose</dt><dd>en une journée</dd></div>
+        </dl>
+        <a class="btn btn-pilule" href="#devis" data-projet="Porte d'entrée">Un projet similaire&nbsp;?</a>
+      </div>
+    </article>
+
+    <p class="projets__note">Chaque projet est chiffré après visite : le prix dépend des dimensions, du matériau et du type de pose.</p>
+  </div>
+</section>
+
+<!-- ===================== ÉTAPES ===================== -->
+<section class="section" id="etapes">
+  <div class="container">
+    <div class="entete-section">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2 class="h2">De votre demande à la pose</h2>
+    </div>
+    <div class="cellules">
+      <div class="cellule"><span class="cellule__num">01</span><h3>Votre demande</h3><p>Par le formulaire ou par téléphone. Nous vous rappelons pour fixer un rendez-vous.</p></div>
+      <div class="cellule"><span class="cellule__num">02</span><h3>Visite et prise de cotes</h3><p>Un menuisier mesure chaque ouverture et vous conseille sur le matériau et la pose.</p></div>
+      <div class="cellule"><span class="cellule__num">03</span><h3>Devis détaillé</h3><p>Ligne par ligne, sans engagement. Vous comparez en toute tranquillité.</p></div>
+      <div class="cellule"><span class="cellule__num">04</span><h3>Fabrication et pose</h3><p>Fabrication sur mesure, puis pose et finitions par la même équipe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEVIS ===================== -->
+<section class="section devis" id="devis">
+  <img class="devis__fond" src="https://images.unsplash.com/photo-1782795799315-2632107f677b?w=1600&q=60&auto=format&fit=crop" alt="" width="1600" height="1068" loading="lazy">
+  <div class="container devis__grille">
+
+    <aside class="devis__infos">
+      <span class="eyebrow">Devis gratuit</span>
+      <h2 class="h2">Parlons de votre projet</h2>
+      <p style="margin-top:18px">Quelques informations suffisent pour préparer la visite. Plus vous êtes précis, plus le devis sera juste.</p>
+      <ul class="liste">
+        <li>Réponse rapide, rappel par un menuisier</li>
+        <li>Visite et prise de cotes sans engagement</li>
+        <li>Troyes et jusqu'à 30 km alentour</li>
+      </ul>
+      <div class="coord">
+        <div><span>Téléphone</span><a href="tel:+33600000000">06 XX XX XX XX</a></div>
+        <div><span>Zone d'intervention</span><strong>Troyes et agglomération, Aube (10)</strong></div>
+      </div>
+    </aside>
+
+    <!-- Formulaire envoyé par Web3Forms (voir script en bas de page).
+         L'attribut action sert de secours si JavaScript est désactivé. -->
+    <form class="form" id="devisForm" name="demande-devis" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <h3>Votre demande de devis</h3>
+      <p class="form__sous">Gratuit et sans engagement. Deux minutes suffisent.</p>
+
+      <!-- Clé publique Web3Forms : visible côté client par conception,
+           elle n'autorise que l'envoi vers l'adresse configurée chez Web3Forms -->
+      <input type="hidden" name="access_key" value="867a31ed-f21c-4249-9148-c455d37ec7e4">
+      <input type="hidden" name="from_name" value="Site Menuiserie Troyes">
+      <input type="hidden" name="subject" value="Nouvelle demande de devis - Menuiserie Troyes">
+      <!-- Rempli par le script : « Répondre » dans l'e-mail écrit directement au client -->
+      <input type="hidden" name="replyto" value="">
+      <!-- Pot de miel : un robot le coche, un humain ne le voit pas -->
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="champs">
+        <div class="champ">
+          <label for="devis-nom">Nom *</label>
+          <input id="devis-nom" name="nom" type="text" autocomplete="name" required>
+        </div>
+        <div class="champ">
+          <label for="devis-tel">Téléphone *</label>
+          <input id="devis-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="champ">
+          <label for="devis-email">E-mail *</label>
+          <input id="devis-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="champ">
+          <label for="devis-cp">Code postal des travaux *</label>
+          <input id="devis-cp" name="code_postal" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required>
+        </div>
+
+        <!-- Champs de qualification : ils arrivent dans l'e-mail ET dans le SMS
+             à l'artisan, pour juger le montant du chantier avant de rappeler. -->
+        <div class="champ champ--plein">
+          <label for="devis-cat">Votre projet</label>
+          <select id="devis-cat" name="prestation">
+            <option>Remplacement de fenêtres</option>
+            <option>Baie vitrée / coulissant</option>
+            <option>Porte d'entrée</option>
+            <option>Volets roulants ou battants</option>
+            <option>Verrière ou véranda</option>
+            <option>Porte de garage / portail</option>
+            <option>Plusieurs de ces travaux</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="devis-nb">Nombre de menuiseries</label>
+          <select id="devis-nb" name="nombre_menuiseries">
+            <option>1</option><option>2 à 4</option><option selected>5 à 9</option>
+            <option>10 et plus</option><option>Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="devis-mat">Matériau souhaité</label>
+          <select id="devis-mat" name="materiau">
+            <option>Je souhaite être conseillé</option>
+            <option>PVC</option><option>Aluminium</option><option>Bois</option><option>Bois-alu</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="devis-budget">Budget envisagé</label>
+          <select id="devis-budget" name="budget">
+            <option>Je ne sais pas encore</option>
+            <option>Moins de 3 000 €</option>
+            <option>3 000 à 8 000 €</option>
+            <option>8 000 à 15 000 €</option>
+            <option>Plus de 15 000 €</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="devis-delai">Délai souhaité</label>
+          <select id="devis-delai" name="delai">
+            <option>Dans les 3 mois</option>
+            <option>Dans 3 à 6 mois</option>
+            <option>Dans plus de 6 mois</option>
+            <option>Je me renseigne</option>
+          </select>
+        </div>
+        <div class="champ champ--plein">
+          <label for="devis-msg">Précisions (facultatif)</label>
+          <textarea id="devis-msg" name="message" placeholder="Dimensions approximatives, type de maison, contraintes particulières…"></textarea>
+        </div>
+      </div>
+
+      <!-- Consentement SMS : facultatif, NON pré-coché, sans lien avec le devis -->
+      <div class="consent">
+        <input type="checkbox" id="consent-sms" name="consentement_sms_case" value="oui">
+        <label for="consent-sms" id="consent-sms-text">J'accepte de recevoir des SMS de Menuiserie Troyes au numéro indiqué ci-dessus (rappels d'entretien, offres et actualités). Facultatif : cela n'a aucun impact sur le traitement de ma demande de devis. Je peux retirer mon consentement à tout moment en répondant STOP à un SMS ou en écrivant à contact@menuiserie-troyes10.fr.</label>
+      </div>
+
+      <!-- Champs cachés = preuve du consentement (remplis par le script) -->
+      <input type="hidden" name="consentement_sms" value="non">
+      <input type="hidden" name="consentement_sms_texte" value="">
+      <input type="hidden" name="consentement_sms_version" value="">
+      <input type="hidden" name="consentement_sms_horodatage" value="">
+      <input type="hidden" name="consentement_id" value="">
+      <input type="hidden" name="consentement_page" value="">
+      <input type="hidden" name="formulaire_envoye_le" value="">
+
+      <button class="btn btn-sable" id="devisSubmit" type="submit"><svg class="btn__icone" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"/></svg><span id="devisSubmitTxt">Envoyer ma demande</span></button>
+      <p class="form__status" id="devisStatus" role="status" aria-live="polite"></p>
+      <p class="form__req">Les champs marqués d'un * sont obligatoires.</p>
+
+      <!-- Information RGPD (art. 13) au point de collecte -->
+      <p class="rgpd">Les informations recueillies sont traitées par Silver vision, éditrice de ce site, et transmises à l'entreprise de menuiserie partenaire qui réalise les travaux, pour répondre à votre demande de devis et en assurer le suivi (base légale : mesures précontractuelles) et, uniquement si vous avez coché la case ci-dessus, pour vous envoyer des SMS (base légale : votre consentement). Elles sont destinées à Silver vision, à l'entreprise partenaire et à leurs prestataires techniques (hébergement du site, acheminement du formulaire, envoi des SMS) et conservées 3 ans à compter de notre dernier échange si aucun contrat n'est conclu. Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité de vos données, ainsi que du droit de retirer votre consentement à tout moment, en écrivant à <a href="mailto:contact@menuiserie-troyes10.fr">contact@menuiserie-troyes10.fr</a>. Vous pouvez introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>). En savoir plus : <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+    </form>
+
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section section--profonde" id="faq">
+  <div class="container">
+    <div class="entete-section">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 class="h2">Avant de vous lancer</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Le devis est-il vraiment gratuit&nbsp;?</summary>
+        <p>Oui. La visite, la prise de cotes et le devis sont gratuits et sans engagement. Vous ne payez rien tant que vous n'avez pas signé.</p>
+      </details>
+      <details>
+        <summary>Faut-il remplacer toutes les fenêtres en même temps&nbsp;?</summary>
+        <p>Non, mais c'est souvent plus avantageux : une seule intervention, un seul déplacement et une façade homogène. Nous vous indiquons au devis quelles menuiseries sont prioritaires.</p>
+      </details>
+      <details>
+        <summary>PVC, aluminium ou bois : que choisir&nbsp;?</summary>
+        <p>Le PVC offre le meilleur rapport isolation-prix. L'aluminium permet des profils fins et de grandes baies. Le bois convient aux maisons anciennes et au bâti à pans de bois. Nous vous conseillons lors de la visite, selon la maison et votre budget.</p>
+      </details>
+      <details>
+        <summary>Combien de temps dure le chantier&nbsp;?</summary>
+        <p>Il faut compter quelques semaines de fabrication sur mesure après la signature. La pose elle-même dure le plus souvent de un à quatre jours selon le nombre de menuiseries. Les délais exacts sont précisés dans le devis.</p>
+      </details>
+      <details>
+        <summary>Puis-je bénéficier d'aides financières&nbsp;?</summary>
+        <p>Cela dépend de votre situation, de votre logement et des travaux. Posez-nous la question lors de la visite : nous vous indiquons les dispositifs auxquels votre projet peut prétendre.</p>
+      </details>
+      <details>
+        <summary>Où intervenez-vous&nbsp;?</summary>
+        <p>À Troyes et dans toute son agglomération, jusqu'à 30 km autour de Troyes. La liste des communes figure en bas de page.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer class="pied">
+  <div class="container">
+    <div class="pied__grille">
+      <div>
+        <h4>Menuiserie Troyes</h4>
+        <p>Fourniture et pose de fenêtres, baies vitrées, portes d'entrée, volets, verrières et portes de garage sur mesure, à Troyes et jusqu'à 30 km alentour, pour les particuliers, les professionnels et les copropriétés.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Fenêtres</a></li>
+          <li><a href="#services">Baies vitrées</a></li>
+          <li><a href="#services">Portes d'entrée</a></li>
+          <li><a href="#services">Volets</a></li>
+          <li><a href="#services">Verrières et vérandas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liens utiles</h4>
+        <ul>
+          <li><a href="#projets">Types de projets</a></li>
+          <li><a href="#etapes">Déroulement</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="#devis">Devis gratuit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33600000000">06 XX XX XX XX</a></li>
+          <li><a href="mailto:contact@menuiserie-troyes10.fr">contact@menuiserie-troyes10.fr</a></li>
+          <li>Troyes et 30 km alentour<br>Aube (10), Grand Est</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pied__zones">
+      <h4>Zones d'intervention</h4>
+      <p>Menuisier à Troyes (10000), Sainte-Savine (10300), Saint-André-les-Vergers (10120), La Chapelle-Saint-Luc (10600), Saint-Julien-les-Villas (10800), Pont-Sainte-Marie (10150), Rosières-près-Troyes (10430), Buchères (10800), Bréviandes (10800), Saint-Parres-aux-Tertres (10410), Lavau (10150), Barberey-Saint-Sulpice (10600), Creney-près-Troyes (10150), Sainte-Maure (10150), Les Noës-près-Troyes (10420), La Rivière-de-Corps (10440), Torvilliers (10440), Saint-Lyé (10180), Payns (10600), Lusigny-sur-Barse (10270), Estissac (10190), Piney (10220), Méry-sur-Seine (10170), Arcis-sur-Aube (10700), Vendeuvre-sur-Barse (10140), Marigny-le-Châtel (10350). Nous intervenons jusqu'à 30 km autour de Troyes.</p>
+    </div>
+  </div>
+  <div class="copyright">
+    <div class="container">© <span id="annee"></span> Menuiserie Troyes, tous droits réservés · <a href="/mentions-legales">Mentions légales</a> · <a href="/politique-de-confidentialite">Politique de confidentialité</a></div>
+  </div>
+</footer>
+
+<!-- Barre d'appel collante (mobile) -->
+<div class="barre-mobile" id="barreMobile">
+  <a class="btn btn-contour" href="tel:+33600000000">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Appeler
+  </a>
+  <a class="btn btn-sable" href="#devis"><svg class="btn__icone" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"/></svg>Devis gratuit</a>
+</div>
+
+<!-- Pilule flottante (ordinateur) -->
+<a class="pilule-flottante" id="piluleFlottante" href="#devis">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z"/></svg>Devis gratuit
+</a>
+
+<!-- =========================================================
+     SCRIPT — Webflow : Page Settings > Custom Code > « Before </body> »
+              Framer  : Site Settings > Custom Code > « End of <body> »
+     ========================================================= -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* --- 0. Année courante dans le pied de page --- */
+  var annee = document.getElementById('annee');
+  if (annee) annee.textContent = new Date().getFullYear();
+
+  /* --- 1. En-tête : devient opaque dès que l'on quitte le haut de page --- */
+  var entete = document.getElementById('entete');
+  var majEntete = function () { entete.classList.toggle('is-solide', window.scrollY > 40); };
+  window.addEventListener('scroll', majEntete, { passive: true });
+  majEntete();
+
+  /* --- 2. Menu burger (mobile) ---
+     Ajoute/retire .is-open sur l'en-tête ; le CSS affiche le panneau. */
+  var burger = document.getElementById('burger');
+  var fermerMenu = function () {
+    entete.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Ouvrir le menu');
+    burger.textContent = '☰';
+  };
+  burger.addEventListener('click', function () {
+    var ouvert = entete.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', ouvert);
+    burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.textContent = ouvert ? '✕' : '☰';
+  });
+  document.querySelectorAll('#menuMobile a').forEach(function (a) { a.addEventListener('click', fermerMenu); });
+
+  /* --- 3. Boutons « Un projet similaire ? » ---
+     Préremplit le champ « Votre projet » avec le type de chantier cliqué. */
+  var selectProjet = document.getElementById('devis-cat');
+  document.querySelectorAll('[data-projet]').forEach(function (lien) {
+    lien.addEventListener('click', function () {
+      var cible = lien.getAttribute('data-projet');
+      var correspondances = {
+        'Rénovation complète des fenêtres': 'Remplacement de fenêtres',
+        'Baie vitrée ou véranda': 'Baie vitrée / coulissant',
+        "Porte d'entrée": "Porte d'entrée"
+      };
+      if (selectProjet && correspondances[cible]) selectProjet.value = correspondances[cible];
+    });
+  });
+
+  /* --- 4. Les CTA permanents se cachent quand le formulaire est à l'écran
+     (inutile de pousser vers le devis quand on y est déjà). --- */
+  var barre = document.getElementById('barreMobile');
+  var pilule = document.getElementById('piluleFlottante');
+  var sectionDevis = document.getElementById('devis');
+  if ('IntersectionObserver' in window && sectionDevis) {
+    new IntersectionObserver(function (entrees) {
+      var visible = entrees[0].isIntersecting;
+      if (barre) barre.classList.toggle('is-cachee', visible);
+      if (pilule) pilule.classList.toggle('is-cachee', visible);
+    }, { threshold: 0.15 }).observe(sectionDevis);
+  }
+
+  /* --- 5. Preuve du consentement SMS (RGPD, art. 7.1) ---
+     À chaque changement de la case, et juste avant l'envoi, on remplit
+     les champs cachés : oui/non, texte exact affiché, version du texte,
+     horodatage UTC, identifiant unique, page de collecte.
+     Si le libellé de la case change : incrémenter CONSENT_VERSION. */
+  var CONSENT_VERSION = 'sms-v1-2026-12-08';
+  var devisForm = document.getElementById('devisForm');
+  var smsBox = document.getElementById('consent-sms');
+  var smsText = document.getElementById('consent-sms-text');
+
+  // Écrit une valeur dans un champ du formulaire, repéré par son attribut name
+  var setField = function (name, value) {
+    var field = devisForm.querySelector('[name="' + name + '"]');
+    if (field) field.value = value;
+  };
+  // Identifiant unique (UUID), avec repli pour les vieux navigateurs
+  var makeId = function () {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  };
+  var updateConsent = function () {
+    var coche = smsBox.checked;
+    setField('consentement_sms', coche ? 'oui' : 'non');
+    setField('consentement_sms_texte', smsText.textContent.replace(/\s+/g, ' ').trim());
+    setField('consentement_sms_version', CONSENT_VERSION);
+    setField('consentement_sms_horodatage', coche ? new Date().toISOString() : '');
+    setField('consentement_id', coche ? makeId() : '');
+    setField('consentement_page', location.origin + location.pathname);
+  };
+  smsBox.addEventListener('change', updateConsent);
+  updateConsent();
+
+  /* --- 6. Envoi du formulaire via Web3Forms (AJAX) ---
+     Validation native, puis envoi sans quitter la page. En cas de succès,
+     alerte SMS à l'artisan via la fonction Netlify /api/sms-devis. */
+  var statusBox = document.getElementById('devisStatus');
+  var submitBtn = document.getElementById('devisSubmit');
+
+  devisForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // Validation : on affiche le message du navigateur sur le premier champ en erreur
+    if (!devisForm.checkValidity()) {
+      var premier = devisForm.querySelector(':invalid');
+      if (premier) { premier.focus(); premier.reportValidity(); }
+      return;
+    }
+
+    // Filet de sécurité sur la preuve de consentement + date d'envoi
+    if (smsBox.checked && !devisForm.querySelector('[name="consentement_sms_horodatage"]').value) updateConsent();
+    if (!smsBox.checked) updateConsent();
+    setField('formulaire_envoye_le', new Date().toISOString());
+
+    // Objet d'e-mail lisible : projet, nombre de menuiseries, nom
+    setField('subject', 'Devis : ' + document.getElementById('devis-cat').value +
+      ' (' + document.getElementById('devis-nb').value + ') - ' + document.getElementById('devis-nom').value);
+    setField('replyto', document.getElementById('devis-email').value);
+
+    var submitTxt = document.getElementById('devisSubmitTxt');
+    var labelInitial = submitTxt.textContent;
+    submitBtn.disabled = true;
+    submitTxt.textContent = 'Envoi en cours…';
+    statusBox.className = 'form__status';
+    statusBox.textContent = '';
+
+    // FormData -> JSON (une case non cochée n'est simplement pas envoyée)
+    var data = JSON.stringify(Object.fromEntries(new FormData(devisForm)));
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: data
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.status === 200, json: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.json.message || 'Erreur');
+
+        /* Alerte SMS à l'artisan : « tire et oublie ». Si le SMS échoue,
+           le visiteur ne voit rien, sa demande est déjà partie par e-mail. */
+        fetch('/api/sms-devis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: data })
+          .catch(function () { /* silence volontaire */ });
+
+        statusBox.className = 'form__status is-ok';
+        statusBox.textContent = 'Merci, votre demande a bien été envoyée. Un menuisier vous rappelle rapidement. Pour aller plus vite : 06 XX XX XX XX.';
+        devisForm.reset();
+        updateConsent();
+      })
+      .catch(function () {
+        statusBox.className = 'form__status is-ko';
+        statusBox.innerHTML = "L'envoi a échoué. Merci de réessayer ou de nous appeler au <a href=\"tel:+33600000000\">06 XX XX XX XX</a>.";
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitTxt.textContent = labelInitial;
+      });
+  });
+});
+</script>
+</body>
+</html>

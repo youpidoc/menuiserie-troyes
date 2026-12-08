@@ -1,0 +1,5 @@
+# Indexation autorisée sur l'ensemble du site.
+User-agent: *
+Allow: /
+
+Sitemap: https://menuiserie-troyes10.fr/sitemap.xml

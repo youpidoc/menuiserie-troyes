@@ -1,0 +1,61 @@
+# Configuration Netlify — site statique, aucune étape de build.
+
+[build]
+  # Les fichiers sont à la racine du dépôt : rien à compiler.
+  publish = "."
+  command = ""
+
+# Fonctions serveur : alerte SMS sur demande de devis, et téléphonie Twilio
+# (renvoi d'appel, journal, alerte sur appel manqué). Les identifiants
+# Twilio se renseignent dans Netlify (Site configuration > Environment
+# variables) et ne doivent jamais être écrits dans le dépôt.
+#
+# Le sous-dossier lib/ n'est pas exposé : Netlify ne publie un fichier de
+# sous-dossier que s'il porte le nom du dossier ou s'appelle index.
+[functions]
+  directory = "netlify/functions"
+
+# Adresse courte de la fonction SMS, appelée par le formulaire d'index.html.
+#
+# Les webhooks Twilio, eux, visent directement /.netlify/functions/… et ne
+# passent PAS par cette réécriture : la signature de sécurité porte sur
+# l'adresse exacte appelée, qu'une réécriture ferait échouer.
+[[redirects]]
+  from = "/api/sms-devis"
+  to = "/.netlify/functions/sms-devis"
+  status = 200
+  force = true
+
+# Le site est publié depuis la racine ("publish = ."), donc le dossier de
+# code s'y trouve aussi. Cette règle empêche de télécharger les sources des
+# fonctions. (Aucune clé n'y figure, c'est une précaution de propreté.)
+[[redirects]]
+  from = "/netlify/*"
+  to = "/"
+  status = 404
+  force = true
+
+# En-têtes de sécurité appliqués à tout le site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    # HSTS : à activer une fois le domaine confirmé en HTTPS et stable.
+    # Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Mise en cache longue des images une fois qu'elles seront hébergées
+# en local dans /assets (voir scripts/telecharger-images.sh).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Les pages HTML sont revalidées à chaque visite pour que les mises à jour
+# soient visibles immédiatement.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

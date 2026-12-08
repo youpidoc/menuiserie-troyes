@@ -1,0 +1,14 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Netlify
+.netlify/
+
+# Dépendances éventuelles
+node_modules/
